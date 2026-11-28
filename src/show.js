@@ -78,7 +78,64 @@ export function change(state, action, role) {
         revision: s.revision + 1,
         controlRevision: s.controlRevision,
       };
-    if (action.type === "notify") {
+    if (action.type === "edit") {
+      const qs = action.cues;
+      if (!Array.isArray(qs) || !qs.length || qs.length > 100)
+        throw Error("Use 1–100 cues.");
+      const seen = new Set();
+      for (const q of qs) {
+        if (
+          !/^[\w-]+$/.test(q.id) ||
+          seen.has(q.id) ||
+          !Object.hasOwn(crew, q.owner) ||
+          ![q.code, q.name, q.trigger].every(
+            (v) => typeof v === "string" && v.trim(),
+          ) ||
+          (q.after && !seen.has(q.after))
+        )
+          throw Error(
+            "Each cue needs a name, code, trigger, operator and an earlier dependency.",
+          );
+        seen.add(q.id);
+      }
+      const changed = qs.filter((q) => {
+        const old = s.cues.find((o) => o.id === q.id);
+        return (
+          !old ||
+          ["name", "code", "owner", "after", "trigger"].some(
+            (key) => q[key] !== old[key],
+          )
+        );
+      });
+      const impacted = qs.filter((q) =>
+        changed.some((x) => affected(qs, x.id).some((y) => y.id === q.id)),
+      );
+      const removed = s.cues.filter((q) => !seen.has(q.id));
+      const oldOwners = s.cues
+        .filter((q) =>
+          [...changed, ...removed].some((x) =>
+            affected(s.cues, x.id).some((y) => y.id === q.id),
+          ),
+        )
+        .map((q) => q.owner);
+      for (const q of [...impacted, ...removed]) {
+        delete s.ready[q.id];
+        delete s.flags[q.id];
+      }
+
+      s.results = Object.fromEntries(
+        Object.entries(s.results).filter(([id]) => seen.has(id)),
+      );
+      s.cues = qs;
+      s.last = "Cueboard updated";
+      s.impact = {
+        message:
+          s.last +
+          " · " +
+          [...changed, ...removed].map((q) => q.code).join(", "),
+        owners: [...new Set([...oldOwners, ...impacted.map((q) => q.owner)])],
+      };
+    } else if (action.type === "notify") {
       for (const owner of s.impact?.owners || [])
         s.alerts[owner] = {
           message: s.impact.message,

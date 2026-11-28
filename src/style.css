@@ -772,3 +772,5 @@ header .role-switch {
     margin-top: 14px;
   }
 }
+
+.stop.skipped i, .pending {background:#fce4df;color:#902b23}.pending{padding:3px 6px;border-radius:4px}

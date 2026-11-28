@@ -18,7 +18,9 @@ Open Vite’s **Network** URL on each device on the same Wi-Fi. Leave the host r
 3. Open **Inspect dependencies**, select SQ 7, then **Skip selected cue**. FLY 2 now needs trigger review. **Notify affected crew** sends an alert to Tom and Maya. Each taps **Got it**. The manager sees their acknowledgments.
 4. Call **Send GO** for FLY 2. **Reset show** restores the scene on every device.
 
-The fixed cue sheet runs Bob’s **LX 12 · Blackout**, Tom’s **SQ 7 · Door slam**, then Maya’s **FLY 2 · All hands**. Reset show starts all three at standby. Guests joining mid-scene see the current call. Change role returns just that device to the position picker.
+To demonstrate manager editing, open **Edit sequence**, change SQ 7’s name or prerequisite, and **Save changes**. Open the updated cue on Tom’s phone and use **Notify affected crew**. **Reset show** restores the hardcoded cue sheet. To demonstrate reordering on an iPad, set the cue’s prerequisite to **Scene start** before dragging it ahead of its previous prerequisite.
+
+The default cue sheet runs Bob’s **LX 12 · Blackout**, Tom’s **SQ 7 · Door slam**, then Maya’s **FLY 2 · All hands**. Reset show starts all three at standby. Guests joining mid-scene see the current call. Change role returns just that device to the position picker.
 
 ## Firebase and Vercel
 

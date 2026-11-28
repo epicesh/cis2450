@@ -9,6 +9,7 @@ const scene = "Act 2 · Scene 4";
 function Pill({ children, tone = "" }) {
   return <span className={"pill " + tone}>{children}</span>;
 }
+const Editor = React.lazy(() => import("./Editor"));
 const Dependencies = React.lazy(() => import("./Dependencies"));
 import GuestEntry from "./GuestEntry";
 function App({ role, leave }) {
@@ -46,6 +47,7 @@ function App({ role, leave }) {
       setBusy(false);
     }
   }
+  const [editing, setEditing] = useState(false);
   const [graph, setGraph] = useState(false);
   const manager = role === "manager",
     c = s && current(s),
@@ -77,7 +79,9 @@ function App({ role, leave }) {
                 </small>
                 {a && (
                   <small className={a.ack ? "acknowledged" : "pending"}>
-                    {a.ack ? "Alert acknowledged" : "Alert awaiting tap"}
+                    {a.ack
+                      ? "Alert acknowledged"
+                      : "No tap · awaiting acknowledgment"}
                   </small>
                 )}
               </div>
@@ -148,6 +152,7 @@ function App({ role, leave }) {
                 className={p === active ? "chosen" : ""}
                 onClick={() => {
                   view(p);
+                  setEditing(false);
                 }}
               >
                 <span>{i ? "◉" : "▤"}</span>
@@ -190,7 +195,7 @@ function App({ role, leave }) {
                       : scene + " · Live rehearsal"}
                   </small>
                 </div>
-                {manager && (
+                {manager && !editing && (
                   <div className="actions">
                     {command("hold", s.held ? "▶ Resume" : "Ⅱ Hold")}
                     {command("go", "▶ Send GO", true)}
@@ -202,10 +207,21 @@ function App({ role, leave }) {
                   Show on HOLD · Wait for the stage manager.
                 </p>
               )}
-              {active === "Live cueboard" ? (
+              {active === "Live cueboard" && editing ? (
+                <React.Suspense fallback={<p>Opening editor…</p>}>
+                  <Editor show={s} act={act} close={() => setEditing(false)} />
+                </React.Suspense>
+              ) : active === "Live cueboard" ? (
                 <>
                   <div className="sectionhead">
                     <label>Sequence</label>
+                    <button
+                      className="link"
+                      disabled={busy || status !== "Connected"}
+                      onClick={() => setEditing(true)}
+                    >
+                      Edit sequence
+                    </button>
                     <small>
                       {Object.keys(s.results || {}).length} / {s.cues.length}{" "}
                       called
@@ -215,7 +231,14 @@ function App({ role, leave }) {
                     {s.cues.map((x) => (
                       <button
                         key={x.id}
-                        className={"stop " + (c?.id === x.id ? "now" : "")}
+                        className={
+                          "stop " +
+                          (s.results?.[x.id] === "Skipped"
+                            ? "skipped"
+                            : c?.id === x.id
+                              ? "now"
+                              : "")
+                        }
                         onClick={() => select(x.id)}
                       >
                         <i>
