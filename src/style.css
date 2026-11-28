@@ -774,3 +774,28 @@ header .role-switch {
 }
 
 .stop.skipped i, .pending {background:#fce4df;color:#902b23}.pending{padding:3px 6px;border-radius:4px}
+
+/* Keep the rehearsal desk inside the usable screen on phones and tablets. */
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+@media (pointer: coarse) {
+  button, fieldset select, fieldset input:not([type="radio"]) {
+    min-height: 44px;
+  }
+  fieldset select, fieldset input:not([type="radio"]) {
+    font-size: 16px;
+  }
+  .rolelist input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    flex: 0 0 18px;
+  }
+}
+@media (max-width: 380px) {
+  aside { flex-wrap: wrap; }
+  header { flex-wrap: wrap; }
+  .sectionhead { flex-wrap: wrap; }
+}
