@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.stagehand/
+.vercel/
+test-results/
+
+*-debug.log
+.firebase/

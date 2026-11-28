@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rehearsal": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).exists()"
+    },
+    "roles": { "$uid": { ".read": "auth != null && auth.uid === $uid" } }
+  }
+}
