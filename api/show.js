@@ -1,12 +1,10 @@
-import { getApps, initializeApp, cert } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
-import { getDatabase } from "firebase-admin/database";
-import { crew, initialShow, change } from "../src/show.js";
-
 // All hosted writes pass through this endpoint. Clients subscribe read-only.
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   try {
+    const [{ getApps, initializeApp, cert }, { getAuth }, { getDatabase }, { crew, initialShow, change }] = await Promise.all([
+      import("firebase-admin/app"), import("firebase-admin/auth"), import("firebase-admin/database"), import("../src/show.js")
+    ]);
     if (!getApps().length)
       initializeApp(
         process.env.FIREBASE_DATABASE_EMULATOR_HOST
@@ -62,6 +60,6 @@ export default async function handler(req, res) {
     );
     return res.json({ show: result.snapshot.val() });
   } catch (e) {
-    return res.status(400).json({ error: e.message });
+    return res.status(400).json({ error: e.code === "ERR_MODULE_NOT_FOUND" ? e.message : "Rehearsal request failed: " + (e.code || "check the server configuration or refresh the cueboard") });
   }
 }
