@@ -65,3 +65,17 @@ Run the browser check with `STAGEHAND_TEST_URL=http://127.0.0.1:5180`. It joins 
 - `src/main.jsx`, `GuestEntry.jsx`, and `Dependencies.jsx` implement the boards, guest call sheet, and React Flow inspector.
 - `src/show.js` contains the scene and command rules shared by both backends.
 - `src/sync.js`, `api/show.js`, and `database.rules.json` implement hosted synchronization and access control.
+
+## React Native iPad milestone
+
+The separate Expo app in `mobile/` opens on **Hello World**. Tap **View style guide** to see the two rubric colors, real Lato Light/Medium/Bold faces and FontAwesome cue icons. **Open live rehearsal in browser** opens the shared Stagehand deployment. The native sample and the browser rehearsal can be demonstrated independently.
+
+With Node 24 and Expo Go compatible with SDK 58:
+
+```sh
+cd mobile
+npm ci
+npm start
+```
+
+Open the QR code on an iPad on the same Wi-Fi. For an iPad simulator, start an iPad in Xcode Simulator, then open the Metro URL in Expo Go. The style tokens live in `mobile/src/theme.ts` and the bundled Lato font license is in `mobile/assets/fonts/LICENSE.txt`.

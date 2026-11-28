@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Stagehand",
+    "slug": "stagehand-class-demo",
+    "version": "1.0.0",
+    "scheme": "stagehand-demo",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.epicesh.stagehanddemo"
+    },
+    "plugins": ["expo-router"]
+  }
+}
