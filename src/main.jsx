@@ -20,8 +20,14 @@ function App({ assigned }) {
     [edit, editing] = useState(false),
     [selected, select] = useState(""),
     [busy, setBusy] = useState(false);
+  function receive(next) {
+    if (next)
+      update((previous) =>
+        !previous || previous.revision <= next.revision ? next : previous,
+      );
+  }
   useEffect(() => {
-    return listen(update, setStatus);
+    return listen(receive, setStatus);
   }, []);
   function switchRole(id) {
     setRole(id);
@@ -35,11 +41,12 @@ function App({ assigned }) {
     setBusy(true);
     err("");
     try {
-      await send(role, {
+      const response = await send(role, {
         type,
         revision: s.controlRevision ?? s.revision,
         ...data,
       });
+      receive(response.show);
       return true;
     } catch (e) {
       err(e.message);
@@ -226,7 +233,11 @@ function App({ assigned }) {
                 <>
                   <div className="sectionhead">
                     <label>Sequence</label>
-                    <button className="link" onClick={() => editing(true)}>
+                    <button
+                      className="link"
+                      disabled={busy || status !== "Connected"}
+                      onClick={() => editing(true)}
+                    >
                       Edit sequence
                     </button>
                   </div>

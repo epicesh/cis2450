@@ -61,7 +61,7 @@ export function localShow() {
       for (const finish of pollers) finish();
       for (const client of listeners)
         client.write("data: " + JSON.stringify(show) + "\n\n");
-      res.end("{}");
+      res.end(JSON.stringify({ show }));
     } catch (e) {
       res.statusCode = 400;
       res.end(JSON.stringify({ error: e.message }));

@@ -111,7 +111,15 @@ export default function Editor({ show, act, close }) {
               {
                 id: "cue-" + Date.now(),
                 name: "New cue",
-                code: "SQ " + (items.length + 1),
+                code:
+                  "SQ " +
+                  (1 +
+                    Math.max(
+                      0,
+                      ...items.map((q) =>
+                        Number(/^SQ (\d+)$/.exec(q.code)?.[1] || 0),
+                      ),
+                    )),
                 trigger: "Manager calls GO",
                 owner: "tom",
                 after: "",

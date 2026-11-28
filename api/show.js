@@ -43,10 +43,10 @@ export default async function handler(req, res) {
     const assigned = (await profile.get()).val();
     if (!assigned)
       return res.status(403).json({ error: "Choose your rehearsal role." });
-    await room.transaction((s) =>
+    const result = await room.transaction((s) =>
       s === null ? null : change(s, action, assigned),
     );
-    return res.json({});
+    return res.json({ show: result.snapshot.val() });
   } catch (e) {
     return res.status(400).json({ error: e.message });
   }
