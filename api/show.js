@@ -2,8 +2,16 @@
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
   try {
-    const [{ getApps, initializeApp, cert }, { getAuth }, { getDatabase }, { crew, initialShow, change }] = await Promise.all([
-      import("firebase-admin/app"), import("firebase-admin/auth"), import("firebase-admin/database"), import("../src/show.js")
+    const [
+      { getApps, initializeApp, cert },
+      { getAuth },
+      { getDatabase },
+      { crew, initialShow, change },
+    ] = await Promise.all([
+      import("firebase-admin/app"),
+      import("firebase-admin/auth"),
+      import("firebase-admin/database"),
+      import("../src/show.js"),
     ]);
     if (!getApps().length)
       initializeApp(
@@ -30,7 +38,9 @@ export default async function handler(req, res) {
         .set(role);
       await getDatabase()
         .ref("rehearsal")
-        .transaction((show) => show || initialShow());
+        .transaction((show) =>
+          show?.demoVersion === 1 ? show : initialShow(),
+        );
       res.setHeader("Cache-Control", "no-store");
       return res.json({ token: await getAuth().createCustomToken(uid) });
     }
@@ -45,21 +55,23 @@ export default async function handler(req, res) {
     const db = getDatabase(),
       profile = db.ref("roles/" + user.uid),
       room = db.ref("rehearsal");
-    if (action.type === "join") {
-      if (role !== "manager" && !Object.hasOwn(crew, role))
-        throw Error("Choose a listed role.");
-      const result = await profile.transaction((existing) => existing || role);
-      await room.transaction((s) => s || initialShow());
-      return res.json({ role: result.snapshot.val() });
-    }
     const assigned = (await profile.get()).val();
-    if (!assigned)
+    if (!assigned || user.uid !== "stagehand-guest-" + assigned)
       return res.status(403).json({ error: "Choose your rehearsal role." });
     const result = await room.transaction((s) =>
       s === null ? null : change(s, action, assigned),
     );
     return res.json({ show: result.snapshot.val() });
   } catch (e) {
-    return res.status(400).json({ error: e.code === "ERR_MODULE_NOT_FOUND" ? e.message : "Rehearsal request failed: " + (e.code || "check the server configuration or refresh the cueboard") });
+    return res
+      .status(400)
+      .json({
+        error:
+          e.code === "ERR_MODULE_NOT_FOUND"
+            ? e.message
+            : "Rehearsal request failed: " +
+              (e.code ||
+                "check the server configuration or refresh the cueboard"),
+      });
   }
 }

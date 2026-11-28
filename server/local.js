@@ -6,7 +6,7 @@ import {
   renameSync,
   existsSync,
 } from "node:fs";
-const file = ".stagehand/show.json";
+const file = ".stagehand/rehearsal-demo.json";
 export function localShow() {
   let show = existsSync(file) ? JSON.parse(readFileSync(file)) : initialShow();
   const listeners = new Set(),

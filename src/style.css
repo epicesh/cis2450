@@ -516,3 +516,259 @@ progress {
 .pending {
   color: var(--amber);
 }
+
+/* The rehearsal desk pairs a dark booth with high-contrast paper cue sheets. */
+:root {
+  --navy: #111e28;
+  --blue: #2355aa;
+  --soft: #f2f4f4;
+  --line: #d4dcde;
+  --tape: #ffc45d;
+}
+.brand b {
+  border-radius: 6px;
+  transform: rotate(-7deg);
+}
+.kicker,
+.scene small,
+.feature h2,
+.rolecode,
+.billfoot,
+.stop strong {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.kicker {
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.callhouse {
+  min-height: 100svh;
+  background: #14222c;
+  color: #eaf0f2;
+}
+.callhouse header {
+  border-bottom: 1px solid #34414b;
+}
+.callsheet {
+  max-width: 1060px;
+  margin: auto;
+  padding: clamp(18px, 5vw, 70px) 22px;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+}
+.playbill {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 490px;
+  padding: clamp(25px, 4vw, 55px);
+  background: linear-gradient(150deg, #59352e 0%, #39252a 40%, #111d29 83%);
+  border-radius: 16px 0 0 16px;
+}
+.rig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 6%,
+    #0a101726 7%,
+    transparent 9%
+  );
+}
+.rig i {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  width: 38%;
+  height: 82%;
+  background: linear-gradient(#ffc97288, transparent);
+  clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  transform: rotate(-20deg);
+}
+.rig i:nth-child(2) {
+  left: 45%;
+  transform: rotate(17deg);
+  opacity: 0.7;
+}
+.rig i:last-child {
+  left: 82%;
+  transform: rotate(30deg);
+  opacity: 0.5;
+}
+.playcopy,
+.billfoot {
+  position: relative;
+}
+.playcopy .kicker {
+  color: #ffcf83;
+}
+.playcopy h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(3.8rem, 6.5vw, 6rem);
+  font-weight: 500;
+  line-height: 0.94;
+  margin: 25px 0 17px;
+}
+.playcopy h1 em {
+  display: inline;
+  background: none;
+  color: #f3c784;
+  font-weight: 400;
+}
+.billfoot {
+  border-top: 1px solid #ffffff40;
+  padding-top: 18px;
+  margin-top: 32px;
+  font-size: 0.83rem;
+}
+.billfoot span {
+  color: #dbac6d;
+}
+.positions {
+  background: #f8f8f3;
+  color: #152631;
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 0 16px 16px 0;
+}
+.positions h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.45rem);
+  margin: 10px 0;
+}
+.positions p {
+  color: #4e6069;
+  line-height: 1.5;
+}
+.positions .kicker {
+  color: #52656d;
+}
+.rolelist {
+  display: grid;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.rolelist legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.rolelist label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid #cbd4d3;
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1rem;
+}
+.rolelist .picked {
+  background: #fcf3de;
+  border-color: #9d721f;
+  box-shadow: inset 3px 0 #bd8b2e;
+}
+.rolelist input {
+  order: 3;
+  margin: 0 0 0 auto;
+  accent-color: #785515;
+}
+.rolecode {
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.4rem;
+  border-radius: 5px;
+  background: #e9edeb;
+  color: #30434b;
+  font-size: 0.85rem;
+}
+.rolelist small {
+  margin: 1px 0 0;
+  font-weight: 500;
+}
+.positions .primary {
+  background: #152a38;
+  border-color: #152a38;
+  padding: 14px;
+  margin-bottom: 0;
+}
+header .role-switch {
+  background: #213443;
+  color: #f5f5ee;
+  border-color: #40515f;
+}
+.feature,
+.operator {
+  border-top: 4px solid var(--tape);
+}
+.feature h2,
+.operator h2 {
+  font-size: clamp(2.7rem, 5vw, 4.5rem);
+  letter-spacing: -0.08em;
+}
+.stop.now i {
+  background: var(--navy);
+  color: var(--tape);
+  box-shadow: 0 0 0 4px #f6dfad;
+}
+.trigger {
+  border-left: 3px solid #8198ad;
+}
+.title .primary {
+  background: #17674f;
+  border-color: #17674f;
+}
+.scene {
+  border-color: #c29139;
+}
+.watch .primary {
+  background: #f8c263;
+  color: #192a32;
+  border-color: #f8c263;
+}
+@media (max-width: 700px) {
+  .callsheet {
+    display: block;
+    padding: 14px;
+  }
+  .playbill {
+    min-height: 150px;
+    border-radius: 12px 12px 0 0;
+    padding: 20px;
+  }
+  .playcopy h1 {
+    font-size: 2.9rem;
+    margin: 8px 0;
+  }
+  .playcopy br {
+    display: none;
+  }
+  .playcopy p {
+    margin: 0;
+  }
+  .billfoot {
+    display: none;
+  }
+  .positions {
+    border-radius: 0 0 12px 12px;
+    padding: 20px;
+  }
+  .positions p {
+    margin: 6px 0;
+  }
+  .rolelist {
+    margin-top: 14px;
+  }
+}

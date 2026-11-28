@@ -10,6 +10,7 @@ test("rehearsal: ready, hold, resume, skip, targeted alert, acknowledgement, GO,
       role,
     );
   }
+  run("go");
   run("ready", "tom", { id: "slam" });
   assert.equal(s.ready.slam, true);
   run("hold");
@@ -25,9 +26,9 @@ test("rehearsal: ready, hold, resume, skip, targeted alert, acknowledgement, GO,
   run("go");
   assert.equal(current(s), undefined);
   run("reset");
-  assert.equal(current(s).id, "slam");
+  assert.equal(current(s).id, "blackout");
 });
-test("rejects stale commands and invalid dependencies", () => {
+test("rejects stale commands and changes to the fixed demo sequence", () => {
   const s = initialShow();
   assert.throws(() => change(s, { type: "go", revision: 8 }, "manager"));
   assert.throws(() =>
@@ -41,6 +42,6 @@ test("rejects stale commands and invalid dependencies", () => {
 test("crew acknowledgements do not invalidate a manager call", () => {
   const s = change(initialShow(), { type: "ready", id: "slam" }, "tom");
   const next = change(s, { type: "go", revision: 0 }, "manager");
-  assert.equal(current(next).id, "hands");
+  assert.equal(current(next).id, "slam");
   assert.throws(() => change(next, { type: "go", revision: 0 }, "manager"));
 });

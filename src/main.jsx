@@ -1,23 +1,21 @@
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";
-import { listen, send, hosted, logout } from "./sync";
+import { listen, send } from "./sync";
 import { crew, current } from "./show";
-import Editor from "./Editor";
+
 import "./style.css";
 const scene = "Act 2 · Scene 4";
 function Pill({ children, tone = "" }) {
   return <span className={"pill " + tone}>{children}</span>;
 }
 const Dependencies = React.lazy(() => import("./Dependencies"));
-import Account from "./Account";
-function App({ assigned }) {
+import GuestEntry from "./GuestEntry";
+function App({ role, leave }) {
   const [s, update] = useState(null),
     [status, setStatus] = useState("Connecting"),
     [error, err] = useState(""),
-    [role, setRole] = useState(assigned || sessionStorage.role || "manager"),
     [page, view] = useState("Live cueboard"),
-    [edit, editing] = useState(false),
     [selected, select] = useState(""),
     [busy, setBusy] = useState(false);
   function receive(next) {
@@ -29,13 +27,6 @@ function App({ assigned }) {
   useEffect(() => {
     return listen(receive, setStatus);
   }, []);
-  function switchRole(id) {
-    setRole(id);
-    sessionStorage.role = id;
-    view("Live cueboard");
-    editing(false);
-    err("");
-  }
   async function act(type, data = {}) {
     if (busy || status !== "Connected") return false;
     setBusy(true);
@@ -137,24 +128,9 @@ function App({ assigned }) {
           <span className="live">
             <em /> Live rehearsal
           </span>
-          {hosted ? (
-            <button onClick={logout}>
-              {crew[role]?.name || "Stage manager"} · Sign out
-            </button>
-          ) : (
-            <select
-              aria-label="Role on this device"
-              value={role}
-              onChange={(e) => switchRole(e.target.value)}
-            >
-              <option value="manager">Stage manager</option>
-              {Object.entries(crew).map(([id, p]) => (
-                <option key={id} value={id}>
-                  {p.name} · {p.department}
-                </option>
-              ))}
-            </select>
-          )}
+          <button className="role-switch" onClick={leave}>
+            {crew[role]?.name || "Stage manager"} · Change role
+          </button>
         </div>
       </header>
       <div className="layout">
@@ -172,7 +148,6 @@ function App({ assigned }) {
                 className={p === active ? "chosen" : ""}
                 onClick={() => {
                   view(p);
-                  editing(false);
                 }}
               >
                 <span>{i ? "◉" : "▤"}</span>
@@ -215,7 +190,7 @@ function App({ assigned }) {
                       : scene + " · Live rehearsal"}
                   </small>
                 </div>
-                {manager && !edit && (
+                {manager && (
                   <div className="actions">
                     {command("hold", s.held ? "▶ Resume" : "Ⅱ Hold")}
                     {command("go", "▶ Send GO", true)}
@@ -227,19 +202,14 @@ function App({ assigned }) {
                   Show on HOLD · Wait for the stage manager.
                 </p>
               )}
-              {edit ? (
-                <Editor show={s} act={act} close={() => editing(false)} />
-              ) : active === "Live cueboard" ? (
+              {active === "Live cueboard" ? (
                 <>
                   <div className="sectionhead">
                     <label>Sequence</label>
-                    <button
-                      className="link"
-                      disabled={busy || status !== "Connected"}
-                      onClick={() => editing(true)}
-                    >
-                      Edit sequence
-                    </button>
+                    <small>
+                      {Object.keys(s.results || {}).length} / {s.cues.length}{" "}
+                      called
+                    </small>
                   </div>
                   <div className="sequence">
                     {s.cues.map((x) => (
@@ -442,5 +412,7 @@ function App({ assigned }) {
   );
 }
 createRoot(document.getElementById("root")).render(
-  hosted ? <Account>{(role) => <App assigned={role} />}</Account> : <App />,
+  <GuestEntry>
+    {(role, leave) => <App key={role} role={role} leave={leave} />}
+  </GuestEntry>,
 );

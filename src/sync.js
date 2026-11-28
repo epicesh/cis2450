@@ -3,15 +3,13 @@ import {
   getDatabase,
   ref,
   onValue,
-  get,
   connectDatabaseEmulator,
 } from "firebase/database";
 import {
   getAuth,
+  browserSessionPersistence,
+  setPersistence,
   signInWithCustomToken,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  onAuthStateChanged,
   signOut,
   connectAuthEmulator,
 } from "firebase/auth";
@@ -48,31 +46,17 @@ async function cloud(role, action) {
     { Authorization: "Bearer " + (await auth.currentUser.getIdToken()) },
   );
 }
-export function observeAccount(fn) {
-  return onAuthStateChanged(auth, fn);
-}
-export function login(email, password, create) {
-  return (create ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(
-    auth,
-    email,
-    password,
-  );
-}
 export async function enterGuest(role) {
+  if (!hosted) return;
   const { token } = await request("/api/show", {
     action: { type: "guest" },
     role,
   });
+  await setPersistence(auth, browserSessionPersistence);
   return signInWithCustomToken(auth, token);
 }
-export function logout() {
-  return signOut(auth);
-}
-export async function assignedRole(uid) {
-  return (await get(ref(getDatabase(app), "roles/" + uid))).val();
-}
-export async function join(role) {
-  return (await cloud(role, { type: "join" })).role;
+export function leaveGuest() {
+  return hosted ? signOut(auth) : Promise.resolve();
 }
 export function listen(update, status) {
   if (hosted) {
