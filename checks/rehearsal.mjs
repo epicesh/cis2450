@@ -8,7 +8,11 @@ const stamp = Date.now();
 async function device(role, width, height) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(url);
-  if (firebase) {
+  if (process.env.STAGEHAND_TEST_ACCOUNTS === "guest") {
+    await page.getByRole("button", { name: "Continue as guest" }).click();
+    await page.getByLabel("Assigned role").selectOption(role);
+    await page.getByRole("button", { name: "Join show" }).click();
+  } else if (firebase) {
     await page.getByRole("button", { name: "Create an account" }).click();
     await page.getByLabel("Email").fill(role + "-" + stamp + "@example.test");
     await page.getByLabel("Password").fill("emulator-only-password");

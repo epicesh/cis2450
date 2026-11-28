@@ -8,6 +8,7 @@ import {
 } from "firebase/database";
 import {
   getAuth,
+  signInWithCustomToken,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -56,6 +57,13 @@ export function login(email, password, create) {
     email,
     password,
   );
+}
+export async function enterGuest(role) {
+  const { token } = await request("/api/show", {
+    action: { type: "guest" },
+    role,
+  });
+  return signInWithCustomToken(auth, token);
 }
 export function logout() {
   return signOut(auth);

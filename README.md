@@ -65,3 +65,5 @@ Run the browser check with `STAGEHAND_TEST_ACCOUNTS=emulated` and `STAGEHAND_TES
 - `src/main.jsx`, `Editor.jsx`, and `Dependencies.jsx` implement the boards, dnd-kit editor, and React Flow inspector.
 - `src/show.js` contains the scene and command rules shared by both backends.
 - `src/sync.js`, `api/show.js`, and `database.rules.json` implement hosted synchronization and access control.
+
+Hosted guests can select **Continue as guest**, pick a rehearsal role and join the same live board. The server issues a Firebase custom token for that role using the configured service account. No additional sign-in provider is needed. Anyone with the link can choose a role, including stage manager. Set `STAGEHAND_TEST_ACCOUNTS=guest` to run the three-device browser check in guest mode against the emulator.

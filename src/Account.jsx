@@ -1,17 +1,26 @@
 import React, { useState, useEffect } from "react";
-import { observeAccount, assignedRole, join, login, logout } from "./sync";
+import {
+  observeAccount,
+  assignedRole,
+  join,
+  login,
+  logout,
+  enterGuest,
+} from "./sync";
 import { crew } from "./show";
 export default function Account({ children }) {
   const [user, setUser] = useState(undefined),
     [role, setRole] = useState(undefined),
     [choice, choose] = useState("tom"),
     [error, err] = useState(""),
+    [guest, setGuest] = useState(false),
     [create, mode] = useState(false),
     [busy, wait] = useState(false);
   useEffect(
     () =>
       observeAccount((u) => {
         setUser(u);
+        if (!u) setGuest(false);
         setRole(undefined);
       }),
     [],
@@ -37,6 +46,7 @@ export default function Account({ children }) {
     err("");
     try {
       if (user) setRole(await join(choice));
+      else if (guest) await enterGuest(choice);
       else {
         const form = new FormData(event.target);
         await login(form.get("email"), form.get("password"), create);
@@ -52,14 +62,29 @@ export default function Account({ children }) {
       <section className="card">
         <label>Stagehand / Show control</label>
         <h1>
-          {user ? "Join rehearsal" : create ? "Create account" : "Crew sign-in"}
+          {guest || user
+            ? "Join rehearsal"
+            : create
+              ? "Create account"
+              : "Crew sign-in"}
         </h1>
+        {user === null && !guest && (
+          <button
+            className="primary wide"
+            onClick={() => {
+              setGuest(true);
+              err("");
+            }}
+          >
+            Continue as guest
+          </button>
+        )}
         {error && <p role="alert">{error}</p>}
         {user === undefined || (user && role === undefined) ? (
           <p>Connecting…</p>
         ) : (
           <form onSubmit={submit}>
-            {user ? (
+            {guest || user ? (
               <label>
                 Assigned role
                 <select value={choice} onChange={(e) => choose(e.target.value)}>
@@ -95,7 +120,11 @@ export default function Account({ children }) {
               </>
             )}
             <button className="primary" disabled={busy}>
-              {user ? "Join show" : create ? "Create account" : "Sign in"}
+              {user || guest
+                ? "Join show"
+                : create
+                  ? "Create account"
+                  : "Sign in"}
             </button>
           </form>
         )}
@@ -104,8 +133,18 @@ export default function Account({ children }) {
             Sign out
           </button>
         ) : (
-          <button className="link" onClick={() => mode(!create)}>
-            {create ? "Use existing account" : "Create an account"}
+          <button
+            className="link"
+            disabled={busy}
+            onClick={() => {
+              if (guest) {
+                setGuest(false);
+                mode(false);
+              } else mode(!create);
+              err("");
+            }}
+          >
+            {guest || create ? "Use existing account" : "Create an account"}
           </button>
         )}
       </section>

@@ -21,6 +21,21 @@ export default async function handler(req, res) {
               databaseURL: process.env.VITE_FIREBASE_DATABASE_URL,
             },
       );
+    const { action, role } = req.body;
+    if (action?.type === "guest") {
+      if (role !== "manager" && !Object.hasOwn(crew, role))
+        return res.status(400).json({ error: "Choose a listed role." });
+      // One shared guest identity per rehearsal position keeps the demo roster bounded.
+      const uid = "stagehand-guest-" + role;
+      await getDatabase()
+        .ref("roles/" + uid)
+        .set(role);
+      await getDatabase()
+        .ref("rehearsal")
+        .transaction((show) => show || initialShow());
+      res.setHeader("Cache-Control", "no-store");
+      return res.json({ token: await getAuth().createCustomToken(uid) });
+    }
     let user;
     try {
       user = await getAuth().verifyIdToken(
@@ -29,7 +44,6 @@ export default async function handler(req, res) {
     } catch {
       return res.status(401).json({ error: "Sign in to join rehearsal." });
     }
-    const { action, role } = req.body;
     const db = getDatabase(),
       profile = db.ref("roles/" + user.uid),
       room = db.ref("rehearsal");
