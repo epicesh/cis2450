@@ -87,7 +87,7 @@ export default function GuestEntry({ children }) {
             </p>
           )}
           <button className="primary wide" onClick={join} disabled={busy}>
-            {busy ? "Connecting…" : "Join rehearsal as guest"}
+            {busy ? "Connecting…" : "Join rehearsal"}
           </button>
         </section>
       </main>

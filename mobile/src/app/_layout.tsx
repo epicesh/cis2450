@@ -1,25 +1,34 @@
 import { Stack } from "expo-router";
 import { useFonts } from "expo-font";
-import FontAwesome from "@expo/vector-icons/FontAwesome";
+import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+} from "@expo-google-fonts/inter";
+import { IBMPlexMono_700Bold } from "@expo-google-fonts/ibm-plex-mono";
+import { LibreBaskerville_400Regular } from "@expo-google-fonts/libre-baskerville";
 import { ActivityIndicator, Text } from "react-native";
-import { palette } from "../theme";
+import { fonts, palette } from "../theme";
 
 export default function Layout() {
   const [loaded, error] = useFonts({
-    LatoLight: require("../../assets/fonts/Lato-Light.ttf"),
-    LatoMedium: require("../../assets/fonts/Lato-Medium.ttf"),
-    LatoBold: require("../../assets/fonts/Lato-Bold.ttf"),
-    ...FontAwesome.font,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    IBMPlexMono_700Bold,
+    LibreBaskerville_400Regular,
   });
-  if (error) return <Text>Stagehand could not load its bundled fonts.</Text>;
+  if (error) return <Text>Stagehand could not load its fonts.</Text>;
   if (!loaded)
     return <ActivityIndicator accessibilityLabel="Opening Stagehand" />;
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: palette.navy },
-        headerTintColor: "white",
-        headerTitleStyle: { fontFamily: "LatoBold" },
+        headerStyle: { backgroundColor: palette.booth },
+        headerTintColor: palette.white,
+        headerTitleStyle: { fontFamily: fonts.bold },
       }}
     >
       <Stack.Screen name="index" options={{ title: "Stagehand" }} />

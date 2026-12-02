@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/inter";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/700.css";
+import "@fontsource/libre-baskerville/400.css";
 import { listen, send } from "./sync";
 import { crew, current } from "./show";
+import { Play, Pause, Check, SkipForward, BellRing, Sparkle, GitFork } from "lucide-react";
 
 import "./style.css";
 const scene = "Act 2 · Scene 4";
@@ -59,8 +63,8 @@ function App({ role, leave }) {
     count = waiting.filter((id) => ready(next(id).id)).length;
   const pages = manager
     ? ["Live cueboard", "Crew readiness"]
-    : ["Operator", "Watch glance"];
-  const active = manager ? page : page === "Watch glance" ? page : "Operator";
+    : ["Operator"];
+  const active = manager ? page : "Operator";
   function roster() {
     return (
       <div>
@@ -94,13 +98,13 @@ function App({ role, leave }) {
       </div>
     );
   }
-  function command(type, label, primary = false) {
+  function command(type, label, kind = "") {
     return (
       <button
         disabled={
           !c || busy || status !== "Connected" || (type === "go" && s.held)
         }
-        className={primary ? "primary" : ""}
+        className={kind}
         onClick={() => act(type)}
       >
         {label}
@@ -114,11 +118,7 @@ function App({ role, leave }) {
         disabled={!q || ready(q.id) || busy || status !== "Connected"}
         onClick={() => act("ready", { id: q.id })}
       >
-        {q && ready(q.id)
-          ? "✓ Ready sent"
-          : active === "Watch glance"
-            ? "Tap · Ready"
-            : "✓ Ready"}
+        <Check size={18} /> {q && ready(q.id) ? "Ready sent" : "Ready"}
       </button>
     );
   }
@@ -126,7 +126,7 @@ function App({ role, leave }) {
     <>
       <header>
         <div className="brand">
-          <b>✦</b> stagehand <span>Show control</span>
+          <b><Sparkle size={16} /></b> stagehand <span>Show control</span>
         </div>
         <div className="headright">
           <span className="live">
@@ -146,7 +146,7 @@ function App({ role, leave }) {
           </div>
           <label>Workspace</label>
           <nav>
-            {pages.map((p, i) => (
+            {pages.map((p) => (
               <button
                 key={p}
                 className={p === active ? "chosen" : ""}
@@ -155,7 +155,6 @@ function App({ role, leave }) {
                   setEditing(false);
                 }}
               >
-                <span>{i ? "◉" : "▤"}</span>
                 {p}
               </button>
             ))}
@@ -183,9 +182,7 @@ function App({ role, leave }) {
                       ? scene
                       : active === "Operator"
                         ? "Hi, " + crew[role].name
-                        : active === "Watch glance"
-                          ? crew[role].department
-                          : active}
+                        : active}
                   </h1>
                   <small>
                     {manager
@@ -197,8 +194,8 @@ function App({ role, leave }) {
                 </div>
                 {manager && !editing && (
                   <div className="actions">
-                    {command("hold", s.held ? "▶ Resume" : "Ⅱ Hold")}
-                    {command("go", "▶ Send GO", true)}
+                    {command("hold", s.held ? <><Play size={18} /> Resume</> : <><Pause size={18} /> Hold</>)}
+                    {command("go", <><Play size={18} /> Send GO</>, "primary")}
                   </div>
                 )}
               </div>
@@ -324,11 +321,11 @@ function App({ role, leave }) {
                       <label>Last call</label>
                       <strong aria-live="polite">{s.last}</strong>
                     </div>
-                    {command("skip", "Skip cue")}
+                    {command("skip", <><SkipForward size={18} /> Skip cue</>, "risky")}
                   </section>
                   <div className="footer">
                     <button className="link" onClick={() => setGraph(!graph)}>
-                      {graph ? "Close dependencies" : "Inspect dependencies"}
+                      <GitFork size={18} /> {graph ? "Close dependencies" : "Inspect dependencies"}
                     </button>
                     <button
                       className="link"
@@ -366,11 +363,7 @@ function App({ role, leave }) {
                   </div>
                 </section>
               ) : (
-                <section
-                  className={
-                    active === "Watch glance" ? "watch" : "card operator"
-                  }
-                >
+                <section className="card operator">
                   <label>
                     {crew[role].department} · {crew[role].name}
                   </label>
@@ -404,7 +397,7 @@ function App({ role, leave }) {
                     </strong>
                   </div>
                   <button onClick={() => act("notify")}>
-                    Notify affected crew
+                    <BellRing size={18} /> Notify affected crew
                   </button>
                 </section>
               )}

@@ -7,7 +7,7 @@ async function device(role, width, height) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(url);
   await page.locator('input[value="' + role + '"]').check();
-  await page.getByRole("button", { name: "Join rehearsal as guest" }).click();
+  await page.getByRole("button", { name: "Join rehearsal" }).click();
   await expect(page.getByText("Connected", { exact: true })).toBeVisible();
   return page;
 }
@@ -52,22 +52,22 @@ try {
   const manager = await device("manager", 1024, 768);
   manager.on("dialog", (dialog) => dialog.accept());
   await manager.getByRole("button", { name: "Reset show" }).click();
-  await manager.getByRole("button", { name: "▶ Send GO" }).click();
+  await manager.getByRole("button", { name: "Send GO" }).click();
   const sound = await device("tom", 390, 844),
     deck = await device("maya", 360, 800);
   await measureCall(
-    sound.getByRole("button", { name: "✓ Ready", exact: true }),
+    sound.getByRole("button", { name: "Ready", exact: true }),
     manager,
     "READY",
   );
   await expect(manager.getByText("Ready", { exact: true })).toBeVisible();
   await measureCall(
-    manager.getByRole("button", { name: "Ⅱ Hold" }),
+    manager.getByRole("button", { name: "Hold" }),
     deck,
     "Show on HOLD · Wait for the stage manager.",
   );
   await expect(deck.getByText(/Show on HOLD/)).toBeVisible();
-  await manager.getByRole("button", { name: "▶ Resume" }).click();
+  await manager.getByRole("button", { name: "Resume" }).click();
   await manager.getByRole("button", { name: "Inspect dependencies" }).click();
   await expect(manager.locator(".react-flow__node")).toHaveCount(3);
   await manager.getByRole("button", { name: "Skip selected cue" }).click();
@@ -80,16 +80,12 @@ try {
     manager.getByText("Alert acknowledged", { exact: true }),
   ).toHaveCount(2);
   await measureCall(
-    manager.getByRole("button", { name: "▶ Send GO" }),
+    manager.getByRole("button", { name: "Send GO" }),
     deck,
     "GO · FLY 2 · All hands",
   );
   await expect(deck.getByText("GO · FLY 2 · All hands")).toBeVisible();
   await manager.getByRole("button", { name: "Reset show" }).click();
-  await sound.getByRole("button", { name: /Watch glance/ }).click();
-  await expect(
-    sound.getByRole("button", { name: "Tap · Ready" }),
-  ).toBeVisible();
   await manager.getByRole("button", { name: /Crew readiness/ }).click();
   await expect(manager.getByText("0 of 3 ready")).toBeVisible();
   await manager.getByRole("button", { name: /Live cueboard/ }).click();

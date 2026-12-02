@@ -1,18 +1,28 @@
 :root {
-  font:
-    15px "Inter Variable",
-    Inter,
-    system-ui,
-    sans-serif;
-  color: #172946;
-  background: #f3f6fa;
-  --navy: #101b2e;
-  --blue: #315fd5;
-  --line: #dce4ee;
+  font: 15px "Inter Variable", Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  --booth: #111e28;
+  --ink: #172946;
   --muted: #586b86;
-  --soft: #f6f8fc;
-  --green: #007658;
-  --amber: #885400;
+  --line: #d4dcde;
+  --paper: #f8f8f3;
+  --white: #ffffff;
+  --go: #17674f;
+  --go-pressed: #0f4f3c;
+  --tape: #ffc45d;
+  --ready: #007658;
+  --ready-tint: #dff5ed;
+  --standby: #885400;
+  --standby-tint: #fff3d9;
+  --stop: #902b23;
+  --stop-tint: #fce4df;
+  --link: #2355aa;
+  --navy: var(--booth);
+  --blue: var(--link);
+  --green: var(--ready);
+  --amber: var(--standby);
+  --soft: var(--paper);
 }
 * {
   box-sizing: border-box;
@@ -40,6 +50,10 @@ button:hover {
 button:disabled {
   opacity: 0.55;
   cursor: default;
+}
+button svg {
+  vertical-align: -4px;
+  margin-right: 4px;
 }
 :focus-visible {
   outline: 3px solid #709eff;
@@ -202,9 +216,31 @@ h3 {
   flex-wrap: wrap;
 }
 .primary {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: white;
+  background: var(--go);
+  border-color: var(--go);
+  color: var(--white);
+  font-weight: 700;
+}
+.primary:hover {
+  border-color: var(--go);
+}
+.primary:active {
+  background: var(--go-pressed);
+  border-color: var(--go-pressed);
+}
+.primary:disabled {
+  background: #8a8f94;
+  border-color: #8a8f94;
+  opacity: 1;
+}
+.risky {
+  color: var(--stop);
+  border-color: var(--stop);
+  background: var(--white);
+}
+.risky:hover {
+  border-color: var(--stop);
+  background: var(--stop-tint);
 }
 .link {
   color: var(--blue);
@@ -518,13 +554,6 @@ progress {
 }
 
 /* The rehearsal desk pairs a dark booth with high-contrast paper cue sheets. */
-:root {
-  --navy: #111e28;
-  --blue: #2355aa;
-  --soft: #f2f4f4;
-  --line: #d4dcde;
-  --tape: #ffc45d;
-}
 .brand b {
   border-radius: 6px;
   transform: rotate(-7deg);
@@ -535,7 +564,7 @@ progress {
 .rolecode,
 .billfoot,
 .stop strong {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
 }
 .kicker {
   font-size: 0.77rem;
@@ -609,9 +638,9 @@ progress {
   color: #ffcf83;
 }
 .playcopy h1 {
-  font-family: Georgia, serif;
+  font-family: "Libre Baskerville", Georgia, serif;
   font-size: clamp(3.8rem, 6.5vw, 6rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0.94;
   margin: 25px 0 17px;
 }
@@ -699,8 +728,6 @@ progress {
   font-weight: 500;
 }
 .positions .primary {
-  background: #152a38;
-  border-color: #152a38;
   padding: 14px;
   margin-bottom: 0;
 }
@@ -727,8 +754,8 @@ header .role-switch {
   border-left: 3px solid #8198ad;
 }
 .title .primary {
-  background: #17674f;
-  border-color: #17674f;
+  padding: 0.9rem 1.6rem;
+  font-size: 1.05rem;
 }
 .scene {
   border-color: #c29139;
@@ -798,4 +825,17 @@ body {
   aside { flex-wrap: wrap; }
   header { flex-wrap: wrap; }
   .sectionhead { flex-wrap: wrap; }
+}
+.stop.now i {
+  animation: cuelight 1.6s ease-in-out infinite;
+}
+@keyframes cuelight {
+  50% {
+    box-shadow: 0 0 0 8px #f6dfad;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stop.now i {
+    animation: none;
+  }
 }

@@ -29,7 +29,7 @@ Each guest selects a position on the call sheet. The server issues a Firebase cu
 1. Create a Firebase project, register a Web app, and create a Realtime Database. Publish the included rules with `npx firebase-tools deploy --only database --project YOUR_PROJECT_ID`.
 2. Import this repository into Vercel with the Vite preset. Copy the three public Firebase values in `.env.example` from the Firebase Web app settings into Vercel environment variables. Use the full regional database URL if applicable.
 3. Set the server-only `FIREBASE_SERVICE_ACCOUNT_JSON` to a service account JSON for that project with access to Firebase Authentication and Realtime Database. Keep the value in Vercel’s environment settings. Add the deployment domain to Firebase Authentication’s authorized domains.
-4. Deploy. Open the deployment on each device, select a position, and click **Join rehearsal as guest**. For local cloud-backed development, the same environment variables in an ignored `.env.local` file enable the API adapter in Vite.
+4. Deploy. Open the deployment on each device, select a position, and click **Join rehearsal**. For local cloud-backed development, the same environment variables in an ignored `.env.local` file enable the API adapter in Vite.
 
 A static-only host needs a live sync backend. The LAN server is built into Vite dev/preview. The Firebase backend is built into the Vercel API function.
 

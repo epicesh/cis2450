@@ -45,8 +45,8 @@ export default function Home() {
           )}
         </View>
         <Link href="/styles" asChild>
-          <Pressable accessibilityRole="button" style={styles.button}>
-            <Text style={styles.buttonText}>View style guide</Text>
+          <Pressable accessibilityRole="button" style={styles.secondaryButton}>
+            <Text style={styles.secondaryText}>View style guide</Text>
           </Pressable>
         </Link>
       </ScrollView>

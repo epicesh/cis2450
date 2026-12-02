@@ -11,15 +11,18 @@ export default function Dependencies({ show, act }) {
     position: { x: i * 200, y: (i % 2) * 55 },
     data: { label: c.code + " · " + c.name },
     style: {
-      borderColor: c.id === cue.id ? "#315fd5" : "#b8c7da",
+      border:
+        c.id === cue.id ? "2px solid #111e28" : "1px solid #d4dcde",
+      color: "#172946",
+      fontFamily: "IBM Plex Mono, monospace",
       background:
         show.results?.[c.id] === "Skipped"
-          ? "#ffe5df"
+          ? "#fce4df"
           : show.flags?.[c.id]
-            ? "#fff1cd"
+            ? "#fff3d9"
             : show.results?.[c.id] === "Done"
-              ? "#e2f5ed"
-              : "#fff",
+              ? "#dff5ed"
+              : "#ffffff",
     },
   }));
   const edges = show.cues
@@ -63,10 +66,13 @@ export default function Dependencies({ show, act }) {
         {[...new Set(impact.map((c) => crew[c.owner].name))].join(", ")}.
       </p>
       <button
+        className="risky"
         disabled={!!show.results?.[cue.id]}
         onClick={() => act("skip", { id: cue.id })}
       >
-        Skip selected cue
+        {show.results?.[cue.id]
+          ? cue.code + " already " + show.results[cue.id].toLowerCase()
+          : "Skip selected cue"}
       </button>
     </section>
   );
