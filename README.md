@@ -2,6 +2,8 @@
 
 A shared rehearsal cueboard for a stage manager and three crew roles. The React/Vite app fits an iPad, a phone, and a compact watch-style browser view. The four workspaces follow boards 01 (manager), 03 (operator), 04 (watch glance), and 05 (readiness). Dependency inspection lives inside the manager cueboard.
 
+**Live demo:** https://cis2450.vercel.app — open it on each device, choose a position, and tap **Join rehearsal**.
+
 ## Run a classroom rehearsal
 
 Use Node 24. On the host computer:
