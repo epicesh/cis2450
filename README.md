@@ -81,3 +81,15 @@ npm start
 ```
 
 Open the QR code on an iPad on the same Wi-Fi. For an iPad simulator, start an iPad in Xcode Simulator, then open the Metro URL in Expo Go. The style tokens live in `mobile/src/theme.ts` and fonts load from @expo-google-fonts.
+
+## AI use
+
+All design decisions in Stagehand (the concept, user flows, screens, and visual direction) were made by our team. We used Claude (Anthropic) as an assistant in these coding areas:
+- Helped write and debug parts of the implementation, including:
+  - `src/style.css`: consolidating color tokens and button styles to match our style guide
+  - `mobile/src/theme.ts`, `mobile/src/app/_layout.tsx`, `mobile/src/app/styles.tsx`: the mobile style guide screen
+  - Small fixes in `src/main.jsx` and `src/Dependencies.jsx` (aligning button styling to prototype, integrating our Lucide icons, etc.)
+- **Setup help:** Node version issues, local running, and deployment questions.
+
+The exact prompts for non-code AI use are listed in our synopsis document.
+
